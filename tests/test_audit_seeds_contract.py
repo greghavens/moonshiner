@@ -82,7 +82,18 @@ class DeclaredContract(unittest.TestCase):
             d = _seed(pathlib.Path(name), "s", {
                 "id": "s", "category": "debug", "prompt": "p",
                 "test_files": ["t.py"]})
-            self.assertEqual(audit_seeds.check(d, WORLDS), "no files/")
+            self.assertEqual(audit_seeds.check(d, WORLDS),
+                             "test files absent: ['t.py']")
+
+    def test_declared_test_files_may_ship_verifier_only(self):
+        """The audit contract admits ``files/`` or verifier-only ``verification/``."""
+        with tempfile.TemporaryDirectory() as name:
+            d = _seed(pathlib.Path(name), "s", {
+                "id": "s", "category": "debug", "prompt": "p",
+                "test_files": ["t.py"]})
+            (d / "verification").mkdir()
+            (d / "verification" / "t.py").write_text("x")
+            self.assertIsNone(audit_seeds.check(d, WORLDS))
 
 
 class NoSeparateBehaviorAudit(unittest.TestCase):

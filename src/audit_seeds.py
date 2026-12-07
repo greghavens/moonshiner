@@ -111,8 +111,6 @@ def check(directory: Path, worlds: dict | None = None) -> str | None:
     if task.get("test_files"):
         files = directory / "files"
         verification = directory / "verification"
-        if not files.is_dir():
-            return "no files/"
         absent = [name for name in task["test_files"]
                   if not (files / name).exists()
                   and not (verification / name).exists()]
