@@ -172,13 +172,25 @@ class PiRuntime(Runtime):
         # reasoning-max turns overrun that and get truncated with
         # stopReason "length", failing the seed. Provision an output budget
         # sized for max reasoning instead of pi's chat-sized default.
+        model_entry: dict = {
+            "id": self.role["model"], "reasoning": True,
+            "maxTokens": int(self.runtime_config.get(
+                "max_output_tokens", 131072)),
+        }
+        # Model-level pi-ai fields (e.g. compat.forceAdaptiveThinking for
+        # adaptive-thinking Claude models) live in config so model identity
+        # never selects a different code path.
+        model_compat = self.runtime_config.get("model_compat")
+        if isinstance(model_compat, dict):
+            model_entry["compat"] = model_compat
+        level_map = self.runtime_config.get("model_thinking_level_map")
+        if isinstance(level_map, dict):
+            model_entry["thinkingLevelMap"] = level_map
         provider_entry: dict = {
             "baseUrl": proxy_base_url,
             "api": self.runtime_config.get("api", "openai-completions"),
             "apiKey": DUMMY_TOKEN,
-            "models": [{"id": self.role["model"], "reasoning": True,
-                        "maxTokens": int(self.runtime_config.get(
-                            "max_output_tokens", 131072))}],
+            "models": [model_entry],
         }
         thinking_format = self.runtime_config.get("thinking_format")
         if thinking_format:

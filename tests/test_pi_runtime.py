@@ -104,6 +104,23 @@ class ModelsJson(unittest.TestCase):
         entry = _provider_entry({"max_output_tokens": 65536})["models"][0]
         self.assertEqual(entry["maxTokens"], 65536)
 
+    def test_model_level_compat_and_level_map_come_from_config(self):
+        # pi-ai reads forceAdaptiveThinking and thinkingLevelMap off the
+        # model entry; without them an adaptive-thinking model gets the
+        # legacy budget-based thinking block and the API rejects it.
+        entry = _provider_entry({
+            "model_compat": {"forceAdaptiveThinking": True},
+            "model_thinking_level_map": {"off": None, "xhigh": "xhigh",
+                                         "max": "max"},
+        })["models"][0]
+        self.assertEqual(entry["compat"], {"forceAdaptiveThinking": True})
+        self.assertEqual(entry["thinkingLevelMap"]["max"], "max")
+
+    def test_model_level_fields_absent_when_unconfigured(self):
+        entry = _provider_entry({})["models"][0]
+        self.assertNotIn("compat", entry)
+        self.assertNotIn("thinkingLevelMap", entry)
+
     def test_sandbox_only_ever_sees_dummy_credentials(self):
         provider = _provider_entry({})
         self.assertEqual(provider["baseUrl"], "http://127.0.0.1:1")
