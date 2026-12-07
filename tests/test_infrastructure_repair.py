@@ -6,6 +6,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+import urllib.error
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -219,6 +220,25 @@ class ProviderCreditIsAskedFor(unittest.TestCase):
     def test_a_response_without_a_credit_total_proves_nothing(self):
         ready, _ = self.probe_credit(return_value=self.response({"data": {}}))
         self.assertFalse(ready)
+
+    def test_a_provider_without_a_credits_endpoint_proves_by_preflight(self):
+        """Direct Anthropic exposes no /credits: a 404 endpoint is not an
+        empty account, so the runtime's authenticated preflight stands in."""
+        with mock.patch.object(infrastructure_repair, "runtime_ready",
+                               return_value=(True, "teacher: preflight passed")) as ready:
+            error = urllib.error.HTTPError(
+                "https://example/api/v1/credits", 404, "Not Found", {}, None)
+            ok, detail = self.probe_credit(side_effect=error)
+        self.assertTrue(ok)
+        ready.assert_called_once_with("teacher")
+        self.assertIn("no credits endpoint", detail)
+
+    def test_other_http_errors_still_fail_closed(self):
+        error = urllib.error.HTTPError(
+            "https://example/api/v1/credits", 401, "Unauthorized", {}, None)
+        ready, detail = self.probe_credit(side_effect=error)
+        self.assertFalse(ready)
+        self.assertIn("401", detail)
 
 
 class StaleWorkspacesAreClearedPerWorkspace(unittest.TestCase):

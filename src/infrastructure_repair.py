@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -96,6 +97,15 @@ def provider_credit_ready(role: str) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             payload = json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            # The provider exposes no credits endpoint at all (direct
+            # Anthropic, for one). A missing endpoint is not an empty
+            # account, so the balance proof is inapplicable; the
+            # runtime's authenticated preflight stands in for it.
+            ready, detail = runtime_ready(role)
+            return ready, f"{detail} (no credits endpoint on {name})"
+        return False, f"{role}: {name} reports no balance ({error})"
     except Exception as error:                       # noqa: BLE001
         return False, f"{role}: {name} reports no balance ({error})"
     data = payload.get("data") if isinstance(payload, dict) else None
