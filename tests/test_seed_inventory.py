@@ -118,6 +118,87 @@ class SeedInventoryCounts(unittest.TestCase):
         self.assertGreater(min(vcf_priorities), security_priority)
         self.assertGreater(security_priority, behavior_priority)
 
+    def test_factoring_round_one_is_1000_unique_exact_number_theory_seeds(self):
+        records = seed_inventory.bundled_plan_records()
+        factoring = [record for record in records
+                     if record.get("plan") == "factoring-round-1"]
+        self.assertEqual(len(factoring), 1000)
+        self.assertEqual(len({record["id"] for record in factoring}), 1000)
+        self.assertEqual(factoring[0]["id"], "factoring-r1-0001")
+        self.assertEqual(factoring[-1]["id"], "factoring-r1-1000")
+        self.assertEqual(len({record["brief"] for record in factoring}), 1000)
+        self.assertEqual(len({record["scenario"] for record in factoring}), 40)
+        self.assertEqual({record["artifact_contract"] for record in factoring},
+                         {"genuine_harness_task"})
+        self.assertTrue(all("factoring-round:1" in record["training_tags"]
+                            for record in factoring))
+        self.assertEqual(Counter(record["category"] for record in factoring), {
+            "mathematics/integer-factorization": 250,
+            "mathematics/rsa-and-key-recovery": 175,
+            "mathematics/primality-and-certificates": 150,
+            "mathematics/polynomial-factorization": 150,
+            "mathematics/exact-arithmetic": 150,
+            "mathematics/factoring-verification": 125,
+        })
+
+        plan = json.loads((_ROOT / "plans" / "factoring-round-1.json").read_text())
+        for values in plan["dimensions"].values():
+            self.assertTrue(all(any(value in record["brief"] for record in factoring)
+                                for value in values))
+
+        for record in factoring:
+            self.assertTrue(record["brief"].startswith(
+                f'Program: {record["program"]}. '
+                f'Category: {record["category"]}. '
+                "Training tags: " + ", ".join(record["training_tags"]) + ". "))
+            self.assertIn("Set requires_reasoning to true", record["brief"])
+
+        priorities = seed_inventory.plan_priorities()
+        self.assertGreater(priorities["factoring-r1-0001"],
+                           priorities["security-r1-0001"])
+        self.assertGreater(priorities["security-r1-0001"],
+                           priorities["instruction-following-r3-0001"])
+
+    def test_factoring_and_security_briefs_traverse_the_one_documented_items_path(self):
+        records = seed_inventory.bundled_plan_records()
+        by_plan: dict[str, list[dict]] = {}
+        for record in records:
+            by_plan.setdefault(record["plan"], []).append(record)
+        self.assertIn("factoring-round-1", by_plan)
+        self.assertIn("security-round-1", by_plan)
+        with mock.patch.object(seed_inventory, "select_seeds", return_value=[]), \
+             mock.patch.object(pathlib.Path, "is_dir", return_value=False):
+            items = seed_inventory.documented_plan_items()
+        for record in (by_plan["factoring-round-1"][0],
+                       by_plan["security-round-1"][0]):
+            self.assertEqual(items[record["id"]], record["brief"])
+
+    def test_a_non_mathematics_plan_with_the_same_schema_expands_identically(self):
+        import tempfile
+        plan = {"plan": "linguistics-round-1", "id_prefix": "ling-r1-",
+                "artifact_contract": "genuine_harness_task",
+                "dimensions": {"domains": ["a corpus project"],
+                               "constraint_sets": ["prove every claim exactly"],
+                               "turn_patterns": ["a single implementation session"]},
+                "families": [{"scenario": "morphology", "program": "Linguistics",
+                              "category": "linguistics/morphology",
+                              "training_tags": ["linguistics-round:1"],
+                              "count": 2,
+                              "template": ("Author a seed for {domain}. The verifier "
+                                           "must {constraint}. Structure it as "
+                                           "{turn_pattern}.")}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            (directory / "linguistics-round-1.json").write_text(json.dumps(plan))
+            records = seed_inventory.bundled_plan_records(directory)
+        self.assertEqual([record["id"] for record in records],
+                         ["ling-r1-0001", "ling-r1-0002"])
+        self.assertEqual({record["program"] for record in records}, {"Linguistics"})
+        self.assertEqual({record["artifact_contract"] for record in records},
+                         {"genuine_harness_task"})
+        self.assertTrue(records[0]["brief"].startswith("Program: Linguistics. "))
+        self.assertIn("prove every claim exactly", records[0]["brief"])
+
     def test_bundled_plan_extends_documented_inventory_without_cataloguing_unwritten_seeds(self):
         records = [{"id": "planned-new", "brief": "A new scenario",
                     "artifact_contract": "genuine_harness_task"}]
