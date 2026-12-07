@@ -18,7 +18,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_vcenter.py"
+MOCK_PATH = ROOT / "tests" / "mock_vcenter.py"
 EXPECTED_OPERATION_IDS = [
     "Vcenter.Vm.Hardware.Cpu_update",
     "Vcenter.Vm.Hardware.Memory_update",

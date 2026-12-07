@@ -80,7 +80,7 @@ func TestListAllSegmentsWirePaginationAndStableOrder(t *testing.T) {
 	}{
 		{
 			name:    "unset optionals are omitted and empty page continues",
-			options: nsxpolicy.ListOptions{},
+			options: nsxpolicy.ListOptions{PageSize: 100},
 			pages: map[string]contractmock.Page{
 				"": {
 					Results: []contractmock.Segment{
@@ -102,9 +102,9 @@ func TestListAllSegmentsWirePaginationAndStableOrder(t *testing.T) {
 				},
 			},
 			wantQueries: []string{
-				"sort_ascending=true&sort_by=display_name",
-				"cursor=next+%2B%2F%3D&sort_ascending=true&sort_by=display_name",
-				"cursor=empty-page&sort_ascending=true&sort_by=display_name",
+				"page_size=100&sort_ascending=true&sort_by=display_name",
+				"cursor=next+%2B%2F%3D&page_size=100&sort_ascending=true&sort_by=display_name",
+				"cursor=empty-page&page_size=100&sort_ascending=true&sort_by=display_name",
 			},
 		},
 		{
@@ -254,7 +254,7 @@ func TestRepeatedCursorStops(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = client.ListAllSegments(context.Background(), nsxpolicy.ListOptions{})
+	_, err = client.ListAllSegments(context.Background(), nsxpolicy.ListOptions{PageSize: 100})
 	if !errors.Is(err, nsxpolicy.ErrRepeatedCursor) {
 		t.Fatalf("error = %v, want ErrRepeatedCursor", err)
 	}

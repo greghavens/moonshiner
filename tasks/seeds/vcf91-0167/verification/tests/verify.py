@@ -24,8 +24,8 @@ MANIFEST_PATH = (
 MODULE_PATH = (
     ROOT / "VcfOpsLogAgentGroups" / "VcfOpsLogAgentGroups.psm1"
 )
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
-INVOKER_PATH = ROOT / ".protected" / "invoke_case.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+INVOKER_PATH = ROOT / "tests" / "invoke_case.ps1"
 
 COMMIT = "3949fc33339fc5ea1b77eadb258f1cf49aa88e26"
 SPEC_PATH = "specifications/vcf-operations/log-management-openapi.json"

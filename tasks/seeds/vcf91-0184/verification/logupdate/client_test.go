@@ -15,8 +15,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"moonshiner.local/vcf91/logupdate/internal/contractmock"
-	"moonshiner.local/vcf91/logupdate/logupdate"
+	"vcflogupdate/internal/contractmock"
+	"vcflogupdate/logupdate"
 )
 
 const (

@@ -22,7 +22,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROTECTED = os.path.join(ROOT, ".protected")
+PROTECTED = os.path.join(ROOT, "tests")
 CONTRACT = os.path.join(ROOT, "docs", "contract.json")
 CLIENT = os.path.join(ROOT, "src", "FleetTaskInventory.java")
 

@@ -18,7 +18,7 @@ MODULE_MANIFEST = ROOT / "src" / "VcfLifecycleConnectivity.psd1"
 MODULE_SOURCE = ROOT / "src" / "VcfLifecycleConnectivity.psm1"
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".moonshiner" / "mock_sddc_manager.py"
+MOCK_PATH = ROOT / "tests" / "mock_sddc_manager.py"
 
 EXPECTED_COMMIT = "3949fc33339fc5ea1b77eadb258f1cf49aa88e26"
 EXPECTED_SPEC_PATH = "specifications/sddc-manager/sddc-manager-openapi.json"

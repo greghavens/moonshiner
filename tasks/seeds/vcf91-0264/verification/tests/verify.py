@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
 PACKAGE_DIR = ROOT / "vcfops_onboarding"
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
-RUNNER_PATH = ROOT / ".protected" / "run_case.py"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+RUNNER_PATH = ROOT / "tests" / "run_case.py"
 
 COMMIT = "c3f3b52c845dd967cabbc21680e893292077d5ba"
 SPEC_PATH = "specifications/vcf-operations/vcf-operations-openapi.json"

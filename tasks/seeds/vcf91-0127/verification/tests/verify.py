@@ -15,11 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTECTED_HASHES = {
-    "README.md": "6bf8909774aa7de5ef314f0e806308cad2a1de2a37e658ae7a18617829248001",
-    "docs/contract.json": "95168b501b06ab3839f323f23dd186e25e736ff70286cef8aae821cd60cbe860",
+    "README.md": "37b4c9fab7ac8149dffb5ed092fc41a02979024e9a78bf5a548ea98433e25f39",
+    "docs/contract.json": "b01fa4e9d213b3602c73b375d777041057425a9e9e7ee88f786d63e16b0de8a2",
     "docs/official_sources.json": "6aae864bf31eb0e9a3c7777054eb0f2b61778a3370f76946fc4376564aea7f9d",
     "tests/TestMain.java": "37e0761119b1e11922014bac34290f2a75025c72f6da4b03ef00213feb8f89a4",
-    "tests/mock_vcenter.py": "0ce5d13003409302a1f757b82af8b78efaded258de3373eb42f8ae5ddfd683c2",
+    "tests/mock_vcenter.py": "fca8f5dabfd007ab4751d009c41a3b9247681a32afbe7a62b4874ba22602172d",
 }
 EXPECTED_OPERATION_IDS = [
     "Vcenter.VM_clone$Task",

@@ -32,9 +32,9 @@ while read -r want path; do
   got="$(sha256sum "$path" | cut -d' ' -f1)"
   [ "$got" = "$want" ] || fail "protected file $path was modified"
 done <<'PROTECTED'
-2ff5fcdc2c54dbbc2b2aed5c6e71e6b8614fa8f71a1fe8c8e494dabe2e0c75b7 internal/opsmock/mock.go
+9c7b962110cf19cc2d0357af4c5e676a1c8b597be657fe2bf33e0b751da91d65 internal/opsmock/mock.go
 52d1a03a09b3777d6f409935f6994c6d8e84866a77895a559a0e78e5f007bed0 verification/verify/docs_test.go
-d2eeaf7f36582b22e62541a1041d7b6294ca48c414cb9048fc949b8f4445571f verification/verify/wire_test.go
+04f876e98b485914b4b249619943106c37cb6db1a533a71383c49efcccdb3232 verification/verify/wire_test.go
 PROTECTED
 echo "ok"
 

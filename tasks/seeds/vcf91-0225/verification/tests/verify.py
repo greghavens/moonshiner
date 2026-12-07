@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-PROTECTED = ROOT / ".protected"
+PROTECTED = ROOT / "tests"
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
 MODULE_DIR = ROOT / "VcfSddcLcmUpgrade"

@@ -20,8 +20,8 @@ CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
 MANIFEST_PATH = ROOT / "VcfAutomationDeployment" / "VcfAutomationDeployment.psd1"
 MODULE_PATH = ROOT / "VcfAutomationDeployment" / "VcfAutomationDeployment.psm1"
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
-INVOKER_PATH = ROOT / ".protected" / "invoke_case.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+INVOKER_PATH = ROOT / "tests" / "invoke_case.ps1"
 
 OPERATION_KEYS = [
     "requestCatalogItem",

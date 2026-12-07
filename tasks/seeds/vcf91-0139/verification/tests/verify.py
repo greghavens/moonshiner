@@ -248,7 +248,7 @@ def run_case() -> None:
         command = [
             sys.executable,
             "-B",
-            str(ROOT / ".moonshiner" / "mock_server.py"),
+            str(ROOT / "tests" / "mock_server.py"),
             "--contract",
             str(CONTRACT_PATH),
             "--ready-file",

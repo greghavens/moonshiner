@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTECTED = ROOT / ".protected"
+PROTECTED = ROOT / "tests"
 SRC = ROOT / "src"
 
 

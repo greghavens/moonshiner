@@ -25,8 +25,8 @@ MANIFEST_PATH = (
 MODULE_PATH = (
     ROOT / "src" / "VcfInstaller.Deployment" / "VcfInstaller.Deployment.psm1"
 )
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
-INVOKER_PATH = ROOT / ".protected" / "invoke_cases.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+INVOKER_PATH = ROOT / "tests" / "invoke_cases.ps1"
 
 COMMIT = "c3f3b52c845dd967cabbc21680e893292077d5ba"
 SPEC_PATH = "specifications/vcf-installer/vcf-installer-openapi.json"

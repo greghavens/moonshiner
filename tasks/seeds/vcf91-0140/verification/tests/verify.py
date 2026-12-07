@@ -20,7 +20,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_api.py"
+MOCK_PATH = ROOT / "tests" / "mock_api.py"
 CLIENT_PATH = ROOT / "vcf_vks_inventory" / "client.py"
 
 PINNED_COMMIT = "c3f3b52c845dd967cabbc21680e893292077d5ba"

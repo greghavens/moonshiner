@@ -23,8 +23,8 @@ MANIFEST_PATH = (
 MODULE_PATH = (
     ROOT / "VcfInstallerTaskInventory" / "VcfInstallerTaskInventory.psm1"
 )
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
-INVOKER_PATH = ROOT / ".protected" / "invoke_case.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+INVOKER_PATH = ROOT / "tests" / "invoke_case.ps1"
 
 TAG = "9.0.0.0"
 COMMIT = "85151f6b1bb58f13b6ac0304bfec53904bea085f"

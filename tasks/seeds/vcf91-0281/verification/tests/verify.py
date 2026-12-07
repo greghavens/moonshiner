@@ -18,7 +18,7 @@ import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROTECTED = os.path.join(ROOT, ".protected")
+PROTECTED = os.path.join(ROOT, "tests")
 SRC_DIR = os.path.join(ROOT, "src")
 CLIENT = os.path.join(SRC_DIR, "VcfOpsCredentialRotator.java")
 CONTRACT = os.path.join(ROOT, "docs", "contract.json")

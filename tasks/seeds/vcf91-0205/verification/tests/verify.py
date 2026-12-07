@@ -26,7 +26,7 @@ INIT_PATH = SRC / "vcf_installer" / "__init__.py"
 PROJECT_PATH = ROOT / "pyproject.toml"
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
 
 COMMIT = "c3f3b52c845dd967cabbc21680e893292077d5ba"
 SPEC_PATH = "specifications/vcf-installer/vcf-installer-openapi.json"

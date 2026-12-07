@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / ".protected"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 from mock_vcf import RecordedRequest, ResponseStep, run_mock  # noqa: E402
 

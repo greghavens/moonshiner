@@ -139,7 +139,7 @@ $expectedProtectedHashes = [ordered] @{
     $contractPath = '645b2081d0ad698002db1bcb4bf2cdd6449d40ebadbf91fcf3f8b050b3bc931b'
     $sourcesPath  = '01f69a90bbb7db253ab0fe5dade766c172f40c00c164b46d6ad905cf1893ef7d'
     $mockPath     = 'fb2ce74b38c094eed31c647a4ced86a418c89dec9aa81654dfbf451c44adba90'
-    $fixturePath  = 'e7df3de371d060ef0c3573375bcb02d90de42567776e7d61e3c52ac03ebcf68a'
+    $fixturePath  = '4444295766981a6ef51b24fe3f6042828930ec408a54c73c11a6a6498f527607'
 }
 foreach ($entry in $expectedProtectedHashes.GetEnumerator()) {
     $actualHash = (Get-FileHash -LiteralPath $entry.Key -Algorithm SHA256).Hash.ToLowerInvariant()

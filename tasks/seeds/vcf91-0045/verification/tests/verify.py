@@ -17,7 +17,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 PROTECTED_HASHES = {
     "docs/contract.json": "708b9f2ecca3243b5f6fa2c861cf26e57a4c48f21641b68fe1699ef8b7502240",
     "docs/official_sources.json": "34c4db6b43c9246c973fac1b8732f79279c3820a68ccb364a255953105dee2d3",
-    "tests/TestMain.java": "8f6d7fdba7e2801395289b9056a121e493c540822d86afa5b089c4bec7713b2c",
+    "tests/TestMain.java": "f09f0454265bee5855a180fc116da7f7bd21bcc97ed5b51731f70793f29ccfbb",
     "tests/mock_server.py": "90907eeb8b5367bfef8367dcd0ff856c8d51656a9b3c4f294382f54e8e593a36",
 }
 

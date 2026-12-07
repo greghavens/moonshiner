@@ -99,7 +99,7 @@ def validate_module_source(root: Path) -> None:
             "-NoProfile",
             "-NonInteractive",
             "-File",
-            str(root / ".moonshiner" / "inspect_candidate.ps1"),
+            str(root / "tests" / "inspect_candidate.ps1"),
             "-ModulePath",
             str(module_path),
         ],
@@ -172,7 +172,7 @@ def run_acceptance(
         mock = subprocess.Popen(
             [
                 sys.executable,
-                str(root / ".moonshiner" / "mock_vcf_installer.py"),
+                str(root / "tests" / "mock_vcf_installer.py"),
                 "--contract",
                 str(root / "docs" / "contract.json"),
                 "--log",
@@ -196,7 +196,7 @@ def run_acceptance(
                     "-NoProfile",
                     "-NonInteractive",
                     "-File",
-                    str(root / ".moonshiner" / "invoke_candidate.ps1"),
+                    str(root / "tests" / "invoke_candidate.ps1"),
                     "-BaseUri",
                     ready["baseUri"],
                     "-ModulePath",

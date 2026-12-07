@@ -20,8 +20,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_api.py"
-EXERCISE_PATH = ROOT / ".protected" / "exercise.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_api.py"
+EXERCISE_PATH = ROOT / "tests" / "exercise.ps1"
 MODULE_ROOT = ROOT / "VcfVksClusterInventory"
 MODULE_PATH = MODULE_ROOT / "VcfVksClusterInventory.psm1"
 MANIFEST_PATH = MODULE_ROOT / "VcfVksClusterInventory.psd1"

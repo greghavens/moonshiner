@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PROTECTED = ROOT / ".protected"
+PROTECTED = ROOT / "tests"
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
 MODULE_DIR = ROOT / "src" / "VcfOpsNetworks.DataSource"

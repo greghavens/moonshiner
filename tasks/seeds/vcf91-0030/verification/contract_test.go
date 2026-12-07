@@ -21,7 +21,7 @@ import (
 const (
 	expectedCommit = "3949fc33339fc5ea1b77eadb258f1cf49aa88e26"
 	expectedSpec   = "specifications/sddc-manager/sddc-manager-openapi.json"
-	contractSHA256 = "fdc012957bfadbff8d04c82a4a456f6c54814be984f5eaa8a3fa36ad4c63e77d"
+	contractSHA256 = "05192cbe795fd0d7668442abfd9415086ea5710ff37b028feb03083066f7e0a6"
 	sourcesSHA256  = "4de74203e2880158ad3bac9e01b9d17c9565a87cf968fd07f3a6de5aa74a0d72"
 	mockSHA256     = "45413791dbb78a373ef57aa71c59916b3919ecc93663abd3489816dbe0889707"
 )

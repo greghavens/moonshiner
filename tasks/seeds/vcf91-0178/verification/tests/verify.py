@@ -18,7 +18,7 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_server.py"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
 
 COMMIT = "3949fc33339fc5ea1b77eadb258f1cf49aa88e26"
 SPEC_PATH = "specifications/vcf-operations/log-management-openapi.json"

@@ -24,8 +24,8 @@ MANIFEST_PATH = (
 MODULE_PATH = (
     ROOT / "VcfVksCoordinatedChange" / "VcfVksCoordinatedChange.psm1"
 )
-MOCK_PATH = ROOT / ".moonshiner" / "mock_server.py"
-INVOKER_PATH = ROOT / ".moonshiner" / "invoke_case.ps1"
+MOCK_PATH = ROOT / "tests" / "mock_server.py"
+INVOKER_PATH = ROOT / "tests" / "invoke_case.ps1"
 
 COMMIT = "3949fc33339fc5ea1b77eadb258f1cf49aa88e26"
 SPEC_PATH = "specifications/vsphere/openapi/automation/vcenter.yaml"

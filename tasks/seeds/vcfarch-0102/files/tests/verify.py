@@ -22,7 +22,7 @@ SNAPSHOT_PATH = ROOT / "fixtures" / "compatibility-snapshot.json"
 MIGRATION_SCHEMA_PATH = ROOT / "schemas" / "migration-plan.schema.json"
 MODULE_PATH = ROOT / "src" / "VcfFleetArchitecture" / "VcfFleetArchitecture.psd1"
 MODULE_IMPLEMENTATION_PATH = ROOT / "src" / "VcfFleetArchitecture" / "VcfFleetArchitecture.psm1"
-EXERCISE_PATH = ROOT / ".moonshiner" / "exercise.ps1"
+EXERCISE_PATH = ROOT / "tests" / "exercise.ps1"
 RESEARCH_PATH = ROOT / "research" / "consulted-sources.json"
 
 

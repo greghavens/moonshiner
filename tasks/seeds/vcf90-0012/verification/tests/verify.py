@@ -31,7 +31,7 @@ INIT_PATH = SRC / PACKAGE / "__init__.py"
 PROJECT_PATH = ROOT / "pyproject.toml"
 CONTRACT_PATH = ROOT / "docs" / "contract.json"
 SOURCES_PATH = ROOT / "docs" / "official_sources.json"
-MOCK_PATH = ROOT / ".protected" / "mock_sddc_manager.py"
+MOCK_PATH = ROOT / "tests" / "mock_sddc_manager.py"
 
 COMMIT = "85151f6b1bb58f13b6ac0304bfec53904bea085f"
 TAG = "9.0.0.0"
