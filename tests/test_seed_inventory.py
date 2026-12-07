@@ -167,7 +167,8 @@ class SeedInventoryCounts(unittest.TestCase):
         self.assertIn("factoring-round-1", by_plan)
         self.assertIn("security-round-1", by_plan)
         with mock.patch.object(seed_inventory, "select_seeds", return_value=[]), \
-             mock.patch.object(pathlib.Path, "is_dir", return_value=False):
+             mock.patch.object(seed_inventory, "STORAGE_ROOT",
+                               pathlib.Path("/nonexistent-moonshiner-state")):
             items = seed_inventory.documented_plan_items()
         for record in (by_plan["factoring-round-1"][0],
                        by_plan["security-round-1"][0]):
